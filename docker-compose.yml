@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  web:
+    image: webdevops/php-apache:7.2
+    platform: linux/amd64
+    container_name: asoinci_web
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/app
+    environment:
+      - WEB_DOCUMENT_ROOT=/app/archivos_publicos
+      - PHP_DATE_TIMEZONE=America/Caracas
+    depends_on:
+      - db
+
+  db:
+    image: mysql:5.7
+    platform: linux/amd64
+    container_name: asoinci_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: asoizrjb_asoinci
+      MYSQL_USER: asoizrjb_asoinci
+      MYSQL_PASSWORD: "%gnb*dMT#s_;"
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./asoizrjb_asoinci.sql:/docker-entrypoint-initdb.d/import.sql
+
+volumes:
+  db_data:

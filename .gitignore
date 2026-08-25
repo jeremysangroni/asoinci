@@ -1,0 +1,15 @@
+# Ignorar base de datos local pesada
+/asoizrjb_asoinci.sql
+
+# Carpetas del sistema
+.DS_Store
+Thumbs.db
+
+# Laravel local
+/asoinci/.env
+/asoinci/vendor/
+/asoinci/node_modules/
+/asoinci/storage/*.key
+
+# Contenedores locales
+/db_data/
