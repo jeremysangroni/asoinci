@@ -1,20 +1,20 @@
 /* Global Styles & Reset */
 html, body {
   font-family: 'Inter', sans-serif !important;
-  background-color: #f8fafc !important; /* Premium light background */
-  color: #0f172a !important;
+  background-color: #f4f6f9 !important; /* Soft Material-style background */
+  color: #1c1b1f !important; /* Material 3 Dark neutral text */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 a {
-  color: #10b981 !important;
+  color: #00875a !important; /* Material teal/emerald accent */
   text-decoration: none;
   transition: all 0.2s ease;
 }
 
 a:hover {
-  color: #059669 !important;
+  color: #006644 !important;
   text-decoration: none;
 }
 
@@ -32,9 +32,30 @@ a:hover {
   margin: 40px auto 20px auto;
 }
 
-/* Authentication Page Styles (Light, Modern, Clean UI) */
+/* User Avatar Initials (Material Design 3 style) */
+.user-avatar-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50% !important;
+  background: linear-gradient(135deg, #00875a 0%, #006644 100%) !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 700 !important;
+  font-size: 1.4rem !important;
+  box-shadow: 0 4px 10px rgba(0, 135, 90, 0.2) !important;
+  margin-bottom: 12px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+.user-avatar-circle:hover {
+  transform: scale(1.05);
+}
+
+/* Authentication Page Styles (Light, Clean Material Design 3) */
 body.auth-body {
-  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
+  background: #f4f6f9 !important;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -47,134 +68,135 @@ body.auth-body .container {
 
 body.auth-body .card {
   background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 16px !important;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.03) !important;
-  color: #0f172a !important;
+  border: none !important;
+  border-radius: 24px !important; /* Material 3 extra-large rounding for cards */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08) !important; /* Material elevation */
+  color: #1c1b1f !important;
   overflow: hidden;
   margin-top: 10px;
+  padding: 12px;
 }
 
 body.auth-body .card-header {
   background: #ffffff !important;
-  border-bottom: 1px solid #f1f5f9 !important;
-  font-size: 1.15rem !important;
+  border-bottom: none !important;
+  font-size: 1.35rem !important;
   font-weight: 700 !important;
   text-align: center;
-  color: #0f172a !important;
-  padding: 24px 20px 16px 20px !important;
+  color: #1c1b1f !important;
+  padding: 24px 20px 8px 20px !important;
   letter-spacing: -0.02em;
 }
 
 body.auth-body .card-body {
-  padding: 30px 24px !important;
+  padding: 24px !important;
 }
 
 body.auth-body .card-footer {
-  background: #f8fafc !important;
+  background: transparent !important;
   border-top: 1px solid #f1f5f9 !important;
-  color: #64748b !important;
+  color: #79747e !important;
   padding: 20px !important;
   font-size: 0.75rem !important;
 }
 
 body.auth-body .form-control {
-  background: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #0f172a !important;
-  border-radius: 10px !important;
-  padding: 12px 14px !important;
+  background: #f4f6f9 !important; /* Material input background */
+  border: 1px solid #79747e !important; /* Material outline */
+  color: #1c1b1f !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
   height: auto !important;
   font-size: 0.95rem !important;
-  transition: all 0.2s ease !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 body.auth-body .form-control:focus {
-  border-color: #10b981 !important;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12) !important;
+  border-color: #00875a !important;
+  box-shadow: 0 0 0 3px rgba(0, 135, 90, 0.15) !important;
+  background: #ffffff !important;
 }
 
 body.auth-body label {
-  color: #475569 !important;
-  font-size: 0.8rem !important;
-  font-weight: 600 !important;
+  color: #49454f !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   margin-bottom: 8px !important;
 }
 
 body.auth-body .btn-link {
-  color: #10b981 !important;
+  color: #00875a !important;
   font-weight: 600 !important;
   font-size: 0.9rem !important;
   transition: color 0.2s ease !important;
 }
 
 body.auth-body .btn-link:hover {
-  color: #059669 !important;
+  color: #006644 !important;
 }
 
 body.auth-body .checkbox label {
-  color: #475569 !important;
+  color: #49454f !important;
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
   cursor: pointer !important;
   text-transform: none !important;
-  font-size: 0.9rem !important;
-  font-weight: 400 !important;
+  font-size: 0.92rem !important;
+  font-weight: 500 !important;
 }
 
 body.auth-body .checkbox input[type="checkbox"] {
-  accent-color: #10b981;
-  width: 16px;
-  height: 16px;
+  accent-color: #00875a;
+  width: 18px;
+  height: 18px;
 }
 
-/* Modernized Buttons */
+/* Material Design Buttons */
 .btn {
-  border-radius: 8px !important;
-  padding: 10px 20px !important;
-  font-weight: 600 !important;
-  font-size: 0.92rem !important;
-  transition: all 0.2s ease !important;
+  border-radius: 100px !important; /* Material 3 fully rounded buttons */
+  padding: 12px 24px !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: none !important;
 }
 
 .btn-primary {
   color: #ffffff !important;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-  border: none !important;
-  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2) !important;
+  background: #00875a !important; /* Material primary green */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24) !important;
 }
 
 .btn-primary:hover, .btn-primary:active, .btn-primary:focus {
-  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  background: #006644 !important;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23) !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 6px 12px 0 rgba(16, 185, 129, 0.25) !important;
 }
 
 .btn-success {
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
-  border: none !important;
-  box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.15) !important;
+  background: #00875a !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12) !important;
 }
 
 .btn-success:hover {
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  background: #006644 !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 6px 12px 0 rgba(14, 165, 233, 0.2) !important;
 }
 
 .btn-danger {
-  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
-  border: none !important;
-  box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.15) !important;
+  background: #b3261e !important; /* Material standard error color */
+  color: #ffffff !important;
 }
 
 .btn-danger:hover {
-  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+  background: #8c1d18 !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 6px 12px 0 rgba(239, 68, 68, 0.2) !important;
 }
 
 .btn-block {
@@ -185,39 +207,39 @@ body.auth-body .checkbox input[type="checkbox"] {
 /* Premium Dashboard Navigation */
 #mainNav {
   background-color: #ffffff !important;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
-  border-bottom: 1px solid #e2e8f0 !important;
-  padding: 10px 1.5rem !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+  padding: 8px 1.5rem !important;
 }
 
 #mainNav.fixed-top.navbar-light .sidenav-toggler {
-  background-color: #f1f5f9 !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 8px;
+  background-color: #f5f5f5 !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 12px;
 }
 
 #mainNav.fixed-top.navbar-light .sidenav-toggler a i {
-  color: #64748b;
+  color: #49454f;
 }
 
 .navbar-brand {
   margin-left: 1rem !important;
 }
 
-/* Clean, Modern Light Sidebar */
+/* Clean Material 3 Light Navigation Drawer */
 @media (min-width: 992px) {
   #mainNav.static-top .navbar-collapse .navbar-sidenav,
   #mainNav.fixed-top .navbar-collapse .navbar-sidenav {
-    background: #ffffff !important; /* Pure White Sidebar */
-    border-right: 1px solid #e2e8f0 !important;
+    background: #ffffff !important;
+    border-right: 1px solid #e0e0e0 !important;
     padding-top: 24px !important;
-    width: 250px !important;
+    width: 260px !important;
   }
 
   .content-wrapper {
-    background-color: #f8fafc !important; /* Very soft slate dashboard bg */
+    background-color: #f4f6f9 !important;
     padding-top: 90px !important;
-    margin-left: 250px !important;
+    margin-left: 260px !important;
     min-height: 100vh;
   }
 }
@@ -230,96 +252,92 @@ body.auth-body .checkbox input[type="checkbox"] {
   margin-bottom: 16px !important;
 }
 
-.navbar-sidenav .img-circle {
-  width: 60px;
-  height: 60px;
-  border: 2px solid #10b981;
-  padding: 2px;
-  background: #ffffff;
-  margin-bottom: 12px;
-}
-
 .navbar-sidenav span {
-  color: #0f172a;
+  color: #1c1b1f;
   font-weight: 700;
   font-size: 0.95rem;
   display: block;
 }
 
-/* Sidenav Menu Links */
+/* Sidenav Menu Links (Material 3 Active Indicator Pills) */
 #mainNav.navbar-light .navbar-collapse .navbar-sidenav > .nav-item > .nav-link {
-  color: #475569 !important; /* Slate gray */
-  padding: 12px 20px !important;
-  font-weight: 600 !important;
-  font-size: 0.9rem !important;
-  margin: 4px 16px !important;
-  border-radius: 8px !important;
+  color: #49454f !important;
+  padding: 14px 24px !important;
+  font-weight: 700 !important;
+  font-size: 0.88rem !important;
+  margin: 4px 12px !important;
+  border-radius: 100px !important; /* Fully rounded capsules */
   border-left: none !important;
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;
-  transition: all 0.2s ease !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 #mainNav.navbar-light .navbar-collapse .navbar-sidenav > .nav-item > .nav-link i {
-  color: #64748b !important;
-  font-size: 1.1rem !important;
+  color: #49454f !important;
+  font-size: 1.15rem !important;
 }
 
 #mainNav.navbar-light .navbar-collapse .navbar-sidenav > .nav-item > .nav-link:hover {
-  color: #0f172a !important;
-  background-color: #f1f5f9 !important;
+  color: #1c1b1f !important;
+  background-color: #f4f6f9 !important;
 }
 
 #mainNav.navbar-light .navbar-collapse .navbar-sidenav > .nav-item.active > .nav-link {
-  color: #047857 !important;
-  background: rgba(16, 185, 129, 0.08) !important;
+  color: #00875a !important; /* Accent text */
+  background: rgba(0, 135, 90, 0.1) !important; /* Soft container background */
+  font-weight: 800 !important;
 }
 
 #mainNav.navbar-light .navbar-collapse .navbar-sidenav > .nav-item.active > .nav-link i {
-  color: #10b981 !important;
+  color: #00875a !important;
 }
 
 .sidenav-second-level {
-  background: #f8fafc !important;
-  margin: 0 16px !important;
-  border-radius: 8px !important;
-  padding: 4px 0 !important;
+  background: #f4f6f9 !important;
+  margin: 4px 12px !important;
+  border-radius: 16px !important;
+  padding: 6px 0 !important;
 }
 
 .sidenav-second-level a {
-  color: #475569 !important;
-  padding: 8px 16px 8px 36px !important;
+  color: #49454f !important;
+  padding: 10px 20px 10px 36px !important;
   font-size: 0.85rem !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   display: block;
-  border-radius: 6px !important;
-  margin: 2px 4px !important;
+  border-radius: 100px !important;
+  margin: 2px 8px !important;
   transition: all 0.2s ease !important;
 }
 
 .sidenav-second-level a:hover {
-  color: #0f172a !important;
-  background-color: #f1f5f9 !important;
+  color: #1c1b1f !important;
+  background-color: #e2e8f0 !important;
 }
 
-/* Cards (Modern SaaS style) */
+/* Cards (Material Elevation) */
 .card {
   background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
+  border: none !important;
   border-radius: 16px !important;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
   margin-bottom: 30px !important;
+  transition: box-shadow 0.2s ease;
+}
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
 }
 
 .card-header {
   background-color: #ffffff !important;
   border-bottom: 1px solid #f1f5f9 !important;
-  color: #0f172a !important;
+  color: #1c1b1f !important;
   font-weight: 700 !important;
   font-size: 1.05rem !important;
   padding: 20px 24px !important;
-  letter-spacing: -0.02em !important;
+  letter-spacing: -0.01em !important;
 }
 
 .card-body {
@@ -327,9 +345,9 @@ body.auth-body .checkbox input[type="checkbox"] {
 }
 
 .card-footer {
-  background-color: #f8fafc !important;
+  background-color: #ffffff !important;
   border-top: 1px solid #f1f5f9 !important;
-  color: #64748b !important;
+  color: #79747e !important;
   padding: 18px 24px !important;
   border-radius: 0 0 16px 16px !important;
 }
@@ -337,10 +355,10 @@ body.auth-body .checkbox input[type="checkbox"] {
 /* Filters Component */
 .filters {
   background: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
+  border: none !important;
   border-radius: 16px !important;
   padding: 24px !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05) !important;
   margin-bottom: 30px !important;
 }
 
@@ -350,18 +368,18 @@ body.auth-body .checkbox input[type="checkbox"] {
 }
 
 .form-group label {
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   font-size: 0.8rem !important;
-  color: #475569 !important;
+  color: #49454f !important;
   text-transform: uppercase !important;
   letter-spacing: 0.05em !important;
   margin-bottom: 8px !important;
 }
 
 .form-control {
-  background-color: #f8fafc !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #0f172a !important;
+  background-color: #f4f6f9 !important;
+  border: 1px solid #79747e !important;
+  color: #1c1b1f !important;
   border-radius: 8px !important;
   padding: 10px 14px !important;
   font-size: 0.92rem !important;
@@ -370,15 +388,15 @@ body.auth-body .checkbox input[type="checkbox"] {
 }
 
 .form-control:focus {
-  border-color: #10b981 !important;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12) !important;
+  border-color: #00875a !important;
+  box-shadow: 0 0 0 3px rgba(0, 135, 90, 0.1) !important;
   background-color: #ffffff !important;
 }
 
-/* Beautiful Borderless Tables */
+/* Beautiful Borderless Tables (Material Style) */
 .table-responsive {
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e0e0e0;
   background: #ffffff;
   overflow: hidden;
 }
@@ -386,7 +404,7 @@ body.auth-body .checkbox input[type="checkbox"] {
 .table {
   width: 100% !important;
   margin-bottom: 0 !important;
-  color: #334155 !important;
+  color: #1c1b1f !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
   border: none !important;
@@ -404,8 +422,8 @@ body.auth-body .checkbox input[type="checkbox"] {
 
 .table thead th {
   border-bottom: 2px solid #f1f5f9 !important;
-  background-color: #f8fafc !important;
-  color: #475569 !important;
+  background-color: #f4f6f9 !important;
+  color: #49454f !important;
   font-weight: 700 !important;
   font-size: 0.78rem !important;
   text-transform: uppercase !important;
@@ -414,7 +432,7 @@ body.auth-body .checkbox input[type="checkbox"] {
 }
 
 .table-hover tbody tr:hover {
-  background-color: #f8fafc !important;
+  background-color: #f4f6f9 !important;
 }
 
 .table-bordered {
@@ -429,8 +447,8 @@ body.auth-body .checkbox input[type="checkbox"] {
 
 /* Custom Select2 Overrides */
 .select2-container--default .select2-selection--single {
-  background-color: #f8fafc !important;
-  border: 1px solid #cbd5e1 !important;
+  background-color: #f4f6f9 !important;
+  border: 1px solid #79747e !important;
   border-radius: 8px !important;
   height: 40px !important;
   padding: 6px 12px !important;
@@ -438,7 +456,7 @@ body.auth-body .checkbox input[type="checkbox"] {
 }
 
 .select2-container--default .select2-selection--single .select2-selection__rendered {
-  color: #0f172a !important;
+  color: #1c1b1f !important;
   line-height: 26px !important;
   font-size: 0.92rem !important;
 }
@@ -449,33 +467,33 @@ body.auth-body .checkbox input[type="checkbox"] {
 
 /* Modern Status Alert Badge */
 .actualiza {
-  background-color: rgba(16, 185, 129, 0.08) !important;
-  color: #047857 !important;
+  background-color: rgba(0, 135, 90, 0.08) !important;
+  color: #006644 !important;
   padding: 10px 18px !important;
   border-radius: 8px !important;
   font-size: 0.85rem !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   display: inline-block !important;
   margin-left: 15px !important;
-  border: 1px solid rgba(16, 185, 129, 0.15) !important;
+  border: 1px solid rgba(0, 135, 90, 0.15) !important;
 }
 
 /* Highlighted Rows (Thursdays / Sundays) */
 .sunday {
-  background-color: #f8fafc !important;
+  background-color: #f4f6f9 !important;
 }
 
 .thursday {
-  background-color: rgba(16, 185, 129, 0.04) !important;
-  color: #047857 !important;
+  background-color: rgba(0, 135, 90, 0.04) !important;
+  color: #006644 !important;
   font-weight: 700 !important;
 }
 
 /* Loader */
 .loader {
-  border: 3px solid #e2e8f0 !important;
+  border: 3px solid #f1f5f9 !important;
   border-radius: 50% !important;
-  border-top: 3px solid #10b981 !important;
+  border-top: 3px solid #00875a !important;
   width: 44px !important;
   height: 44px !important;
   animation: spin 0.8s linear infinite !important;
@@ -493,53 +511,53 @@ body.auth-body .checkbox input[type="checkbox"] {
 .pagination > li > a,
 .pagination > li > span {
   padding: 10px 16px !important;
-  color: #475569 !important;
+  color: #49454f !important;
   background-color: #ffffff !important;
-  border: 1px solid #e2e8f0 !important;
+  border: 1px solid #e0e0e0 !important;
   border-radius: 8px !important;
-  font-weight: 600 !important;
+  font-weight: 700 !important;
   font-size: 0.88rem !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.01) !important;
   transition: all 0.2s ease !important;
 }
 
 .pagination > li > a:hover {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
+  background-color: #f4f6f9 !important;
+  color: #1c1b1f !important;
   transform: translateY(-1px) !important;
 }
 
 .pagination > .active > a,
 .pagination > .active > span {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  background: #00875a !important;
   color: #ffffff !important;
   border: none !important;
-  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2) !important;
+  box-shadow: 0 2px 4px rgba(0, 135, 90, 0.2) !important;
 }
 
 .pagination > .disabled > span,
 .pagination > .disabled > a {
-  color: #cbd5e1 !important;
+  color: #c4c4c4 !important;
   background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
+  border-color: #e0e0e0 !important;
   box-shadow: none !important;
 }
 
 /* Footer & Back to top */
 footer.sticky-footer {
   background-color: #ffffff !important;
-  border-top: 1px solid #e2e8f0 !important;
-  color: #64748b !important;
-  box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.02) !important;
+  border-top: 1px solid #e0e0e0 !important;
+  color: #79747e !important;
 }
 
 .scroll-to-top {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+  background: #00875a !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3) !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2) !important;
   transition: all 0.2s ease !important;
+  border-radius: 16px !important;
 }
 .scroll-to-top:hover {
   transform: translateY(-2px) !important;
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
 }

@@ -18,7 +18,7 @@
   <link href="{{asset('sb-admin/vendor/datatables/dataTables.bootstrap4.css')}}" rel="stylesheet">
   <!-- Custom styles for this template-->
   <link href="{{asset('sb-admin/css/sb-admin.css')}}" rel="stylesheet">
-  <link href="{{asset('sb-admin/css/styles.css?v=1.0.5')}}" rel="stylesheet">
+  <link href="{{asset('sb-admin/css/styles.css?v=1.0.6')}}" rel="stylesheet">
   <link href="{{asset('css/select2.css')}}" rel="stylesheet" />
 	<!-- Scripts -->
 	<!-- Bootstrap core JavaScript-->
@@ -51,7 +51,9 @@
 	      <ul class="navbar-nav navbar-sidenav test2" id="exampleAccordion">
 	      	<div class="text-center center-block">
 	      		<br>
-	      		<img src="img/icon-user.png" class="img-circle">
+	      	<div class="user-avatar-circle mx-auto">
+		      	{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+	      	</div>
 		      	<br>
 		        <span>{{Auth::user()->name}}</span>
 	        </div>
