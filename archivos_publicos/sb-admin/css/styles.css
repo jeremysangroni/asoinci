@@ -1,7 +1,7 @@
 /* Global Styles & Reset */
 html, body {
   font-family: 'Inter', sans-serif !important;
-  background-color: #f1f5f9 !important; /* Soft slate gray to make white cards pop */
+  background-color: #f8fafc !important; /* Premium light background */
   color: #0f172a !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -29,87 +29,74 @@ a:hover {
 
 .logoLogin {
   height: 90px;
-  margin: 40px auto;
-  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.3));
+  margin: 40px auto 20px auto;
 }
 
-/* Authentication Page Styles (Ultra-Modern Glassmorphism) */
+/* Authentication Page Styles (Light, Modern, Clean UI) */
 body.auth-body {
-  background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 100%) !important;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%) !important;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px 0;
 }
 
 body.auth-body .container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-body.auth-body .col-md-6 {
-  max-width: 480px !important;
   width: 100%;
-  flex: 0 0 100% !important;
 }
 
 body.auth-body .card {
-  background: rgba(30, 41, 59, 0.45) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 20px !important;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
-  color: #f1f5f9 !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.03) !important;
+  color: #0f172a !important;
   overflow: hidden;
-  padding: 10px;
+  margin-top: 10px;
 }
 
 body.auth-body .card-header {
-  background: transparent !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  font-size: 1.25rem !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  font-size: 1.15rem !important;
   font-weight: 700 !important;
   text-align: center;
-  color: #ffffff !important;
-  padding: 25px 20px 15px 20px !important;
-  letter-spacing: -0.025em;
+  color: #0f172a !important;
+  padding: 24px 20px 16px 20px !important;
+  letter-spacing: -0.02em;
 }
 
 body.auth-body .card-body {
-  padding: 30px 25px !important;
+  padding: 30px 24px !important;
 }
 
 body.auth-body .card-footer {
-  background: transparent !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  background: #f8fafc !important;
+  border-top: 1px solid #f1f5f9 !important;
   color: #64748b !important;
   padding: 20px !important;
   font-size: 0.75rem !important;
 }
 
 body.auth-body .form-control {
-  background: rgba(15, 23, 42, 0.5) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  color: #ffffff !important;
-  border-radius: 12px !important;
-  padding: 14px 16px !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
   height: auto !important;
   font-size: 0.95rem !important;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: all 0.2s ease !important;
 }
 
 body.auth-body .form-control:focus {
   border-color: #10b981 !important;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25) !important;
-  background: rgba(15, 23, 42, 0.7) !important;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12) !important;
 }
 
 body.auth-body label {
-  color: #94a3b8 !important;
-  font-size: 0.85rem !important;
+  color: #475569 !important;
+  font-size: 0.8rem !important;
   font-weight: 600 !important;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -124,11 +111,11 @@ body.auth-body .btn-link {
 }
 
 body.auth-body .btn-link:hover {
-  color: #34d399 !important;
+  color: #059669 !important;
 }
 
 body.auth-body .checkbox label {
-  color: #cbd5e1 !important;
+  color: #475569 !important;
   display: flex !important;
   align-items: center !important;
   gap: 8px !important;
@@ -140,55 +127,54 @@ body.auth-body .checkbox label {
 
 body.auth-body .checkbox input[type="checkbox"] {
   accent-color: #10b981;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 /* Modernized Buttons */
 .btn {
-  border-radius: 10px !important;
-  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  padding: 10px 20px !important;
   font-weight: 600 !important;
-  font-size: 0.95rem !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  letter-spacing: -0.01em;
+  font-size: 0.92rem !important;
+  transition: all 0.2s ease !important;
 }
 
 .btn-primary {
   color: #ffffff !important;
   background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
   border: none !important;
-  box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.3) !important;
+  box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2) !important;
 }
 
 .btn-primary:hover, .btn-primary:active, .btn-primary:focus {
   background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 20px 0 rgba(16, 185, 129, 0.4) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 12px 0 rgba(16, 185, 129, 0.25) !important;
 }
 
 .btn-success {
   background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
   border: none !important;
-  box-shadow: 0 4px 14px 0 rgba(14, 165, 233, 0.2) !important;
+  box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.15) !important;
 }
 
 .btn-success:hover {
   background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 20px 0 rgba(14, 165, 233, 0.3) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 12px 0 rgba(14, 165, 233, 0.2) !important;
 }
 
 .btn-danger {
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
   border: none !important;
-  box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.2) !important;
+  box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.15) !important;
 }
 
 .btn-danger:hover {
   background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 20px 0 rgba(239, 68, 68, 0.3) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 12px 0 rgba(239, 68, 68, 0.2) !important;
 }
 
 .btn-block {
@@ -199,53 +185,48 @@ body.auth-body .checkbox input[type="checkbox"] {
 /* Premium Dashboard Navigation */
 #mainNav {
   background-color: #ffffff !important;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03) !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
   border-bottom: 1px solid #e2e8f0 !important;
   padding: 10px 1.5rem !important;
 }
 
 #mainNav.fixed-top.navbar-light .sidenav-toggler {
-  background-color: #1e293b !important;
+  background-color: #f1f5f9 !important;
+  border: 1px solid #e2e8f0 !important;
   border-radius: 8px;
 }
 
 #mainNav.fixed-top.navbar-light .sidenav-toggler a i {
-  color: #94a3b8;
+  color: #64748b;
 }
 
 .navbar-brand {
   margin-left: 1rem !important;
 }
 
-.navbar-toggler {
-  border: none !important;
-  padding: 8px !important;
-  border-radius: 8px !important;
-}
-
-/* Modernized Sidebar */
+/* Clean, Modern Light Sidebar */
 @media (min-width: 992px) {
   #mainNav.static-top .navbar-collapse .navbar-sidenav,
   #mainNav.fixed-top .navbar-collapse .navbar-sidenav {
-    background: #0f172a !important; /* Dark Slate */
-    border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+    background: #ffffff !important; /* Pure White Sidebar */
+    border-right: 1px solid #e2e8f0 !important;
     padding-top: 24px !important;
     width: 250px !important;
   }
 
   .content-wrapper {
-    background-color: #f1f5f9 !important;
+    background-color: #f8fafc !important; /* Very soft slate dashboard bg */
     padding-top: 90px !important;
     margin-left: 250px !important;
     min-height: 100vh;
   }
 }
 
-/* Sidebar Profile */
+/* Sidenav User Info */
 .navbar-sidenav .text-center {
-  padding: 24px 16px !important;
+  padding: 20px 16px !important;
   background: transparent !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-bottom: 1px solid #f1f5f9 !important;
   margin-bottom: 16px !important;
 }
 
@@ -254,25 +235,25 @@ body.auth-body .checkbox input[type="checkbox"] {
   height: 60px;
   border: 2px solid #10b981;
   padding: 2px;
-  background: #1e293b;
+  background: #ffffff;
   margin-bottom: 12px;
 }
 
 .navbar-sidenav span {
-  color: #ffffff;
-  font-weight: 600;
+  color: #0f172a;
+  font-weight: 700;
   font-size: 0.95rem;
   display: block;
 }
 
-/* Sidebar Menu Floating Link Pills */
+/* Sidenav Menu Links */
 #mainNav.navbar-light .navbar-collapse .navbar-sidenav > .nav-item > .nav-link {
-  color: #94a3b8 !important;
+  color: #475569 !important; /* Slate gray */
   padding: 12px 20px !important;
   font-weight: 600 !important;
   font-size: 0.9rem !important;
   margin: 4px 16px !important;
-  border-radius: 10px !important;
+  border-radius: 8px !important;
   border-left: none !important;
   display: flex !important;
   align-items: center !important;
@@ -281,41 +262,45 @@ body.auth-body .checkbox input[type="checkbox"] {
 }
 
 #mainNav.navbar-light .navbar-collapse .navbar-sidenav > .nav-item > .nav-link i {
+  color: #64748b !important;
   font-size: 1.1rem !important;
 }
 
 #mainNav.navbar-light .navbar-collapse .navbar-sidenav > .nav-item > .nav-link:hover {
-  color: #ffffff !important;
-  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: #0f172a !important;
+  background-color: #f1f5f9 !important;
 }
 
 #mainNav.navbar-light .navbar-collapse .navbar-sidenav > .nav-item.active > .nav-link {
-  color: #ffffff !important;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
+  color: #047857 !important;
+  background: rgba(16, 185, 129, 0.08) !important;
+}
+
+#mainNav.navbar-light .navbar-collapse .navbar-sidenav > .nav-item.active > .nav-link i {
+  color: #10b981 !important;
 }
 
 .sidenav-second-level {
-  background: rgba(0, 0, 0, 0.2) !important;
+  background: #f8fafc !important;
   margin: 0 16px !important;
-  border-radius: 10px !important;
-  padding: 8px 0 !important;
+  border-radius: 8px !important;
+  padding: 4px 0 !important;
 }
 
 .sidenav-second-level a {
-  color: #94a3b8 !important;
-  padding: 10px 20px !important;
+  color: #475569 !important;
+  padding: 8px 16px 8px 36px !important;
   font-size: 0.85rem !important;
   font-weight: 500 !important;
   display: block;
-  border-radius: 8px !important;
-  margin: 2px 8px !important;
+  border-radius: 6px !important;
+  margin: 2px 4px !important;
   transition: all 0.2s ease !important;
 }
 
 .sidenav-second-level a:hover {
-  color: #ffffff !important;
-  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: #0f172a !important;
+  background-color: #f1f5f9 !important;
 }
 
 /* Cards (Modern SaaS style) */
@@ -323,7 +308,7 @@ body.auth-body .checkbox input[type="checkbox"] {
   background: #ffffff !important;
   border: 1px solid #e2e8f0 !important;
   border-radius: 16px !important;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.03), 0 4px 6px -4px rgba(0, 0, 0, 0.03) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02) !important;
   margin-bottom: 30px !important;
 }
 
@@ -355,7 +340,7 @@ body.auth-body .checkbox input[type="checkbox"] {
   border: 1px solid #e2e8f0 !important;
   border-radius: 16px !important;
   padding: 24px !important;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02) !important;
   margin-bottom: 30px !important;
 }
 
@@ -377,8 +362,8 @@ body.auth-body .checkbox input[type="checkbox"] {
   background-color: #f8fafc !important;
   border: 1px solid #cbd5e1 !important;
   color: #0f172a !important;
-  border-radius: 10px !important;
-  padding: 11px 16px !important;
+  border-radius: 8px !important;
+  padding: 10px 14px !important;
   font-size: 0.92rem !important;
   transition: all 0.2s ease !important;
   height: auto !important;
@@ -446,9 +431,9 @@ body.auth-body .checkbox input[type="checkbox"] {
 .select2-container--default .select2-selection--single {
   background-color: #f8fafc !important;
   border: 1px solid #cbd5e1 !important;
-  border-radius: 10px !important;
-  height: 44px !important;
-  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  height: 40px !important;
+  padding: 6px 12px !important;
   transition: all 0.2s ease !important;
 }
 
@@ -459,7 +444,7 @@ body.auth-body .checkbox input[type="checkbox"] {
 }
 
 .select2-container--default .select2-selection--single .select2-selection__arrow {
-  height: 42px !important;
+  height: 38px !important;
 }
 
 /* Modern Status Alert Badge */
@@ -467,7 +452,7 @@ body.auth-body .checkbox input[type="checkbox"] {
   background-color: rgba(16, 185, 129, 0.08) !important;
   color: #047857 !important;
   padding: 10px 18px !important;
-  border-radius: 10px !important;
+  border-radius: 8px !important;
   font-size: 0.85rem !important;
   font-weight: 600 !important;
   display: inline-block !important;
