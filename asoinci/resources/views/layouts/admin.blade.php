@@ -18,7 +18,7 @@
   <link href="{{asset('sb-admin/vendor/datatables/dataTables.bootstrap4.css')}}" rel="stylesheet">
   <!-- Custom styles for this template-->
   <link href="{{asset('sb-admin/css/sb-admin.css')}}" rel="stylesheet">
-  <link href="{{asset('sb-admin/css/styles.css?v=1.0.6')}}" rel="stylesheet">
+  <link href="{{asset('sb-admin/css/styles.css?v=1.1.5')}}" rel="stylesheet">
   <link href="{{asset('css/select2.css')}}" rel="stylesheet" />
 	<!-- Scripts -->
 	<!-- Bootstrap core JavaScript-->
@@ -55,17 +55,22 @@
 		      	{{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
 	      	</div>
 		      	<br>
-		        <span>{{Auth::user()->name}}</span>
+	        <span>{{Auth::user()->name}}</span>
 	        </div>
-	        <div class="dropdown-divider"></div>
-	        <li class="nav-item" data-toggle="tooltip" data-placement="right" title="" data-original-title="Dashboard">
+	        <li class="nav-item {{ Request::is('home') ? 'active' : '' }}" data-toggle="tooltip" data-placement="right" title="" data-original-title="Inicio">
+	          <a class="nav-link" href="{{route('home')}}">
+	            <i class="fa fa-fw fa-home"></i>
+	            <span class="nav-link-text">Inicio</span>
+	          </a>
+	        </li>
+	        <li class="nav-item {{ Request::is('daily') ? 'active' : '' }}" data-toggle="tooltip" data-placement="right" title="" data-original-title="Dashboard">
 	          <a class="nav-link" href="{{route('daily')}}">
 	            <i class="fa fa-fw fa-table"></i>
 	            <span class="nav-link-text">Diario x Semana</span>
 	          </a>
 	        </li>
 	        @if(Auth::user()->rol != 'DIARIO')
-		        <li class="nav-item" data-toggle="tooltip" data-placement="right" title="" data-original-title="Dashboard">
+		        <li class="nav-item {{ Request::is('dayxday') ? 'active' : '' }}" data-toggle="tooltip" data-placement="right" title="" data-original-title="Dashboard">
 		          <a class="nav-link" href="{{route('dayxday')}}">
 		            <i class="fa fa-fw fa-table"></i>
 		            <span class="nav-link-text">Película Día x Día</span>
@@ -73,7 +78,7 @@
 		        </li>
 	        @endif
 	        @if(Auth::user()->rol == 'ADMIN' || Auth::user()->rol == 'ASISTENTE')
-		        <li class="nav-item" data-toggle="tooltip" data-placement="right" title="" data-original-title="Dashboard">
+		        <li class="nav-item {{ Request::is('users') || Request::is('register') ? 'active' : '' }}" data-toggle="tooltip" data-placement="right" title="" data-original-title="Dashboard">
 		          <a class="nav-link" href="{{route('users')}}">
 		            <i class="fa fa-fw fa-user"></i>
 		            <span class="nav-link-text">Users</span>
@@ -81,12 +86,12 @@
 		        </li>
 		    @endif
 		    @if(Auth::user()->rol == 'ADMIN')
-		        <li class="nav-item" data-toggle="tooltip" data-placement="right" title="" data-original-title="Components">
-		          <a class="nav-link nav-link-collapse collapsed" data-toggle="collapse" href="#collapseComponents" data-parent="#exampleAccordion">
+		        <li class="nav-item {{ Request::is('ciudades') || Request::is('circuitos') || Request::is('distribuidores') || Request::is('tipopantalla') ? 'active' : '' }}" data-toggle="tooltip" data-placement="right" title="" data-original-title="Components">
+		          <a class="nav-link nav-link-collapse {{ Request::is('ciudades') || Request::is('circuitos') || Request::is('distribuidores') || Request::is('tipopantalla') ? '' : 'collapsed' }}" data-toggle="collapse" href="#collapseComponents" data-parent="#exampleAccordion">
 		            <i class="fa fa-fw fa-wrench"></i>
 		            <span class="nav-link-text">Filtros</span>
 		          </a>
-		          <ul class="sidenav-second-level collapse" id="collapseComponents">
+		          <ul class="sidenav-second-level collapse {{ Request::is('ciudades') || Request::is('circuitos') || Request::is('distribuidores') || Request::is('tipopantalla') ? 'show' : '' }}" id="collapseComponents">
 		            <li>
 		              <a href="{{route('ciudades')}}">Ciudades</a>
 		            </li>

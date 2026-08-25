@@ -27,7 +27,6 @@
 	        <div class="row">
 	        	<div class="col-md-3">
 		          <div class="form-group">  
-		          	<!-- <label><strong>Ciudad:</strong></label> -->
 		            <select class="form-control" name="ciudad" id="ciudad">
 		              <option value="0" selected>Ciudad</option>
 		              @foreach($ciudades as $ciudad)
@@ -38,7 +37,6 @@
 	          	</div> 
 	          	<div class="col-md-3">
 		          <div class="form-group">
-		          	<!-- <label><strong>Circuito:</strong></label> -->
 		            <select class="form-control" id="circuito" name="circuito">
 		              <option value="0" selected>Circuito</option>
 		              @foreach($circuits as $circuit)
@@ -49,15 +47,6 @@
 		        </div>
 		        <div class="col-md-3">
 		          <div class="form-group">
-		          	<!-- <label><strong>Pelicula:</strong></label> -->
-		          	<!--
-						<select class="form-control input-sm" id="pelicula" name="pelicula">
-			              <option value="0" selected>Pelicula</option>
-						  @foreach($peliculas as $pelicula)
-			              	<option value="{{$pelicula['name_ing']}}">{{$pelicula['name_ing']}}</option>
-			              @endforeach
-						</select>
-		          	-->
 		            <select class="js-example-basic-single form-control input-sm" id="pelicula" name="pelicula">
 		              <option value="0" selected>Película</option>
 					  @foreach($peliculas as $pelicula)
@@ -73,7 +62,6 @@
 		        </div>
 		        <div class="col-md-3"> 
 		          <div class="form-group">
-		          	<!-- <label><strong>Distribuidor:</strong></label> -->
 		            <select class="form-control" id="distribuidor" name="distribuidor">
 		              <option value="0" selected>Distribuidor</option>
 		              @foreach($dealers as $dealer)
@@ -82,9 +70,11 @@
 		            </select>
 		          </div>
 		        </div>
-		        <div class="col-md-2"> 
+	        </div>
+
+	        <div class="row">
+		        <div class="col-md-3"> 
 		          <div class="form-group">
-		          	<!-- <label><strong>Tipo de Pantalla:</strong></label> -->
 		            <select class="form-control" id="pantalla" name="pantalla">
 		              <option value="0" selected>Tipo de Pantalla</option>
 		              @foreach($tipopantallas as $tipopantalla)
@@ -93,9 +83,8 @@
 		            </select>
 		          </div>
 		        </div>
-		        <div class="col-md-2">
+		        <div class="col-md-3">
 		          <div class="form-group">
-		          	<!-- <label><strong>Semana:</strong></label> -->
 		            <select class="form-control" id="semana" name="semana">
 		              <option value="0" selected>Semana</option>
 		              @foreach($weeks as $week)
@@ -104,9 +93,8 @@
 		            </select>
 		          </div> 
 		        </div>
-		        <div class="col-md-2">
+		        <div class="col-md-3">
 		          <div class="form-group">
-		          	<!-- <label><strong>Año:</strong></label> -->
 		            <select class="form-control" id="ano" name="ano">
 		              <option value="0" selected>Año</option>
 		              @foreach($years as $year)
@@ -117,16 +105,18 @@
 		        </div>
 		        <div class="col-md-3"> 
 		          <div class="form-group">
-		          	<!-- <label><strong>Fecha:</strong></label> -->
 		            <input type="date" id="fecha" name="fecha" class="form-control">
 		          </div>
 		        </div>
-		        <div class="col-md-3"> 
+	        </div>
+
+	        <div class="row mt-2 mb-3">
+		        <div class="col-md-12"> 
 		          <div class="form-group">
-		          	<!-- <label><strong>Ultima Semana:</strong></label> -->
 		            <div class="checkbox">
-					  <label>
-					  	<input type="checkbox" name="ultimasemana" id="ultimasemana" checked> Destildar para filtrar por Semana , Año y/o fecha</label>
+					  <label class="mb-0">
+					  	<input type="checkbox" name="ultimasemana" id="ultimasemana" checked> <strong>DESTILDAR PARA FILTRAR POR SEMANA, AÑO Y/O FECHA</strong>
+					  </label>
 					</div>
 		          </div>
 		        </div>
