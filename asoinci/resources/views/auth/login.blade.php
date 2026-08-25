@@ -11,6 +11,8 @@
     <title>ASOINCI,a.c.</title>
 
     <!-- Styles -->
+      <!-- Google Fonts Inter -->
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
       <!-- Bootstrap core CSS-->
       <link href="{{asset('sb-admin/vendor/bootstrap/css/bootstrap.min.css')}}" rel="stylesheet">
       <!-- Custom fonts for this template-->
@@ -21,7 +23,7 @@
       <link href="{{asset('sb-admin/css/sb-admin.css')}}" rel="stylesheet">
       <link href="{{asset('sb-admin/css/styles.css')}}" rel="stylesheet">
 </head>
-<body>
+<body class="auth-body">
 <div class="container">
     <div class="row">
         <div class="col-md-6 offset-md-3">
