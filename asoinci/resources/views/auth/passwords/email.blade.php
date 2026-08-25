@@ -21,7 +21,7 @@
       <link href="{{asset('sb-admin/vendor/datatables/dataTables.bootstrap4.css')}}" rel="stylesheet">
       <!-- Custom styles for this template-->
       <link href="{{asset('sb-admin/css/sb-admin.css')}}" rel="stylesheet">
-      <link href="{{asset('sb-admin/css/styles.css?v=1.0.3')}}" rel="stylesheet">
+      <link href="{{asset('sb-admin/css/styles.css?v=1.0.4')}}" rel="stylesheet">
 </head>
 <body class="auth-body">
 <div class="container">
