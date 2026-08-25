@@ -13,6 +13,14 @@
 
 <div class="content-wrapper">
     <div class="container-fluid">
+		<!-- Page Header -->
+		<div class="row align-items-center mb-4">
+			<div class="col">
+				<h4 class="mb-1 font-weight-bold">Diario x Semana</h4>
+				<p class="text-muted small mb-0">Consolidado de taquilla (GBO) y admisiones detallado por cines y circuitos.</p>
+			</div>
+		</div>
+
       <div class="filters">
         <form action="exportReport" method="POST" id="exportReport">
         	{{ csrf_field() }}

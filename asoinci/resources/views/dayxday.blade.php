@@ -4,6 +4,14 @@
 @section('content')
 <div class="content-wrapper">
 	    <div class="container-fluid">
+			<!-- Page Header -->
+			<div class="row align-items-center mb-4">
+				<div class="col">
+					<h4 class="mb-1 font-weight-bold">Película Día x Día</h4>
+					<p class="text-muted small mb-0">Consulta y exporta la información diaria detallada por película.</p>
+				</div>
+			</div>
+
 	      <form action="exportDiaXDia" method="POST">
 	      	{{ csrf_field() }}
 		      <div class="filters">

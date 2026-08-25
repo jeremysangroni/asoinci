@@ -4,43 +4,69 @@
 @section('content')
 <div class="content-wrapper">
 	<div class="container-fluid">
-		<h4>Usuarios</h4>
-		<hr>
-		<a href="register" class="btn btn-primary" style="color:#FFFFFF;">Nuevo Usuario</a>
-		<br><br>
-		<table class="table table-bordered table-hover">
-			<thead class="text-center">
-					<th>Nombre</th>
-					<th>Correo</th>
-					<th>Rol</th>
-					@if(Auth::user()->rol == 'ADMIN')
-						<th>Editar</th>
-					@endif
-					<th>Eliminar</th>
-			</thead>
-			<tbody>
-				@foreach($users as $user)
-				<tr>
-					<td class="text-center">{{$user['name']}}</td>
-					<td class="text-center">{{$user['email']}}</td>
-					<td class="text-center">{{$user['rol']}}</td>
-					@if(Auth::user()->rol == 'ADMIN')
-						<td class="text-center">
-							<button type="submit" class="btn btn-warning" data-toggle="modal" data-target="#changeRol" data-whatever="{{$user}}">Cambiar Rol</button>
-						</td>
-					@endif
-					<td class="text-center">
-						<form action="{{action('HomeController@eliminarUsuario')}}" method="POST">
-							{{ csrf_field() }}
-							<button type="submit" class="btn btn-danger">Eliminar</button>
-							<input type="hidden" name="id" value="{{$user['id']}}">
-						</form>
-					</td>
-				</tr>
-				@endforeach
-			</tbody>
-		</table>
-		{{$users->links()}}
+		<!-- Page Header -->
+		<div class="row align-items-center mb-4">
+			<div class="col">
+				<h4 class="mb-1 font-weight-bold">Usuarios</h4>
+				<p class="text-muted small mb-0">Visualiza y gestiona los usuarios y roles registrados en la plataforma.</p>
+			</div>
+			<div class="col-auto">
+				<a href="register" class="btn btn-primary" style="color:#FFFFFF;">
+					<i class="fa fa-user-plus mr-1"></i> Nuevo Usuario
+				</a>
+			</div>
+		</div>
+
+		<!-- Card Container with Table -->
+		<div class="card">
+			<div class="card-body p-0">
+				<div class="table-responsive">
+					<table class="table table-hover mb-0">
+						<thead class="text-center">
+							<tr>
+								<th>Nombre</th>
+								<th>Correo</th>
+								<th>Rol</th>
+								@if(Auth::user()->rol == 'ADMIN')
+									<th>Editar</th>
+								@endif
+								<th>Eliminar</th>
+							</tr>
+						</thead>
+						<tbody>
+							@foreach($users as $user)
+							<tr>
+								<td class="text-center">{{$user['name']}}</td>
+								<td class="text-center">{{$user['email']}}</td>
+								<td class="text-center">{{$user['rol']}}</td>
+								@if(Auth::user()->rol == 'ADMIN')
+									<td class="text-center">
+										<button type="button" class="btn btn-warning btn-sm" data-toggle="modal" data-target="#changeRol" data-whatever="{{$user}}">
+											<i class="fa fa-edit mr-1"></i> Cambiar Rol
+										</button>
+									</td>
+								@endif
+								<td class="text-center">
+									<form action="{{action('HomeController@eliminarUsuario')}}" method="POST" style="margin: 0;">
+										{{ csrf_field() }}
+										<button type="submit" class="btn btn-danger btn-sm">
+											<i class="fa fa-trash mr-1"></i> Eliminar
+										</button>
+										<input type="hidden" name="id" value="{{$user['id']}}">
+									</form>
+								</td>
+							</tr>
+							@endforeach
+						</tbody>
+					</table>
+				</div>
+			</div>
+			@if($users->hasPages())
+			<div class="card-footer bg-white border-top-0 d-flex justify-content-center">
+				{{$users->links()}}
+			</div>
+			@endif
+		</div>
 	</div>
 
 	<!--CHANGE ROL-->
