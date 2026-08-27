@@ -64,3 +64,4 @@ Route::middleware(['auth','usuarioDiario'])->group(function () {
 Route::post('/exportReport', 'HomeController@exportReport')->name('exportReport');
 Route::post('/exportReportDetail', 'HomeController@exportReportDetail')->name('exportReportDetail');
 Route::post('/exportDiaXDia', 'HomeController@exportDiaXDia')->name('exportDiaXDia');
+Route::post('/exportCSVTable', 'HomeController@exportCSVTable')->name('exportCSVTable');

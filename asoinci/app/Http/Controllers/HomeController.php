@@ -809,4 +809,68 @@ if($value->idioma == 'TOT'){
             }); 
         })->download('xls');
     }
+
+    public function exportCSVTable(Request $request)
+    {
+        $this->validate($request, [
+            'fecha_desde' => 'required|date',
+            'fecha_hasta' => 'required|date|after_or_equal:fecha_desde',
+            'format' => 'required|in:csv,xls,xlsx'
+        ]);
+
+        $desde = $request->fecha_desde;
+        $hasta = $request->fecha_hasta;
+        $format = $request->format;
+
+        $data = DB::table('CSV')
+            ->whereBetween('fecha', [$desde, $hasta])
+            ->orderBy('fecha', 'asc')
+            ->get();
+
+        $exportData = [];
+        foreach ($data as $row) {
+            $exportData[] = [
+                'Ciudad' => $row->ciudad,
+                'Fecha' => $row->fecha,
+                'Circuito' => $row->circuito,
+                'Cine' => $row->cine,
+                'Sala' => $row->sala,
+                'Película' => $row->pelicula,
+                'Pantalla' => $row->pantalla,
+                'Idioma' => $row->idioma,
+                'Función' => $row->funcion,
+                'Gross' => $row->gross,
+                'Adm' => $row->adm,
+            ];
+        }
+
+        if ($request->has('download_token')) {
+            setcookie('fileDownloadToken', $request->download_token, time() + 60, '/');
+        }
+
+        if ($format === 'csv') {
+            config(['excel.export.csv.delimiter' => ';']);
+        }
+
+        $prefix = ($format === 'csv') ? 'Export_CSV_' : 'Export_Excel_';
+        $fileName = $prefix . $desde . '_to_' . $hasta;
+
+        return Excel::create($fileName, function($excel) use ($exportData) {
+            $excel->sheet('Data', function($sheet) use ($exportData) {
+                // Add header row
+                $sheet->row(1, [
+                    'Ciudad', 'Fecha', 'Circuito', 'Cine', 'Sala', 'Película', 'Pantalla', 'Idioma', 'Función', 'Gross', 'Adm'
+                ]);
+                $sheet->row(1, function($row) {
+                    $row->setBackground('#c2d975');
+                    $row->setAlignment('center');
+                    $row->setFontWeight('bold');
+                });
+                
+                // Add data rows
+                $sheet->fromArray($exportData, null, 'A2', false, false);
+            });
+        })->download($format);
+    }
 }
+

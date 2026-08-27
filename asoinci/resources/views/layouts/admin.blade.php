@@ -77,6 +77,12 @@
 		          </a>
 		        </li>
 	        @endif
+	        <li class="nav-item" data-toggle="tooltip" data-placement="right" title="Exportar CSV/Excel">
+	          <a class="nav-link" data-toggle="modal" data-target="#exportCsvModal" style="cursor: pointer;">
+	            <i class="fa fa-fw fa-download"></i>
+	            <span class="nav-link-text">Exportar CSV/Excel</span>
+	          </a>
+	        </li>
 	        @if(Auth::user()->rol == 'ADMIN' || Auth::user()->rol == 'ASISTENTE')
 		        <li class="nav-item {{ Request::is('users') || Request::is('register') ? 'active' : '' }}" data-toggle="tooltip" data-placement="right" title="" data-original-title="Dashboard">
 		          <a class="nav-link" href="{{route('users')}}">
@@ -167,5 +173,142 @@
 	        </div>
 	      </div>
 	    </div>
+
+	    <!-- Export CSV Modal-->
+	    <div class="modal fade" id="exportCsvModal" tabindex="-1" role="dialog" aria-labelledby="exportCsvModalLabel" aria-hidden="true">
+	      <div class="modal-dialog" role="document">
+	        <div class="modal-content">
+	          <form action="{{ route('exportCSVTable') }}" method="POST" id="exportCsvForm">
+	            {{ csrf_field() }}
+	            <div class="modal-header">
+	              <h5 class="modal-title" id="exportCsvModalLabel">Exportar Datos de Tabla CSV</h5>
+	              <button class="close" type="button" data-dismiss="modal" aria-label="Close">
+	                <span aria-hidden="true">×</span>
+	              </button>
+	            </div>
+	            <div class="modal-body">
+	              <div class="form-group">
+	                <label for="fecha_desde">Desde:</label>
+	                <input type="date" name="fecha_desde" id="fecha_desde" class="form-control" required onchange="validateExportDates()">
+	              </div>
+	              <div class="form-group">
+	                <label for="fecha_hasta">Hasta:</label>
+	                <input type="date" name="fecha_hasta" id="fecha_hasta" class="form-control" required onchange="validateExportDates()">
+	              </div>
+	              <div id="date_error_msg" class="text-danger" style="display: none; margin-top: 10px; font-weight: 500;">
+	                <i class="fa fa-exclamation-triangle"></i> La fecha 'Desde' no puede ser mayor que la fecha 'Hasta'.
+	              </div>
+	              <input type="hidden" name="format" id="export_format" value="csv">
+	              
+	              <!-- Loading indicator -->
+	              <div id="export_loader" style="display: none; text-align: center; margin-top: 15px; padding: 10px; background-color: #f8f9fa; border-radius: 4px; border: 1px solid #e9ecef;">
+	                <i class="fa fa-circle-o-notch fa-spin text-primary" style="font-size: 24px; vertical-align: middle;"></i>
+	                <span style="margin-left: 10px; font-weight: 500; color: #495057;">Generando archivo, por favor espere...</span>
+	              </div>
+	            </div>
+	            <div class="modal-footer">
+	              <button class="btn btn-success" type="button" id="btnExportExcel" onclick="submitExportForm('xls')" disabled>
+	                <i class="fa fa-file-excel-o"></i> Exportar Excel
+	              </button>
+	              <button class="btn btn-primary" type="button" id="btnExportCsv" onclick="submitExportForm('csv')" disabled>
+	                <i class="fa fa-file-text-o"></i> Exportar CSV
+	              </button>
+	            </div>
+	          </form>
+	        </div>
+	      </div>
+	    </div>
+
+	    <script>
+	    var exportCheckTimer;
+
+	    function validateExportDates() {
+	        var desde = document.getElementById('fecha_desde').value;
+	        var hasta = document.getElementById('fecha_hasta').value;
+	        var btnExcel = document.getElementById('btnExportExcel');
+	        var btnCsv = document.getElementById('btnExportCsv');
+	        var errorMsg = document.getElementById('date_error_msg');
+	        var loader = document.getElementById('export_loader');
+	        
+	        // If loader is active, keep buttons disabled
+	        if (loader.style.display === 'block') {
+	            btnExcel.disabled = true;
+	            btnCsv.disabled = true;
+	            return;
+	        }
+
+	        if (desde && hasta) {
+	            if (desde <= hasta) {
+	                btnExcel.disabled = false;
+	                btnCsv.disabled = false;
+	                errorMsg.style.display = 'none';
+	            } else {
+	                btnExcel.disabled = true;
+	                btnCsv.disabled = true;
+	                errorMsg.style.display = 'block';
+	            }
+	        } else {
+	            btnExcel.disabled = true;
+	            btnCsv.disabled = true;
+	            errorMsg.style.display = 'none';
+	        }
+	    }
+
+	    function showExportLoader() {
+	        document.getElementById('export_loader').style.display = 'block';
+	        document.getElementById('btnExportExcel').disabled = true;
+	        document.getElementById('btnExportCsv').disabled = true;
+	    }
+
+	    function hideExportLoader() {
+	        document.getElementById('export_loader').style.display = 'none';
+	        validateExportDates();
+	    }
+
+	    function getCookie(name) {
+	        var parts = ("; " + document.cookie).split("; " + name + "=");
+	        if (parts.length == 2) return parts.pop().split(";").shift();
+	    }
+
+	    function expireCookie(name) {
+	        document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+	    }
+
+	    function submitExportForm(format) {
+	        document.getElementById('export_format').value = format;
+	        
+	        var token = new Date().getTime();
+	        var form = document.getElementById('exportCsvForm');
+	        
+	        // Set query parameter in the form action to pass to Laravel
+	        form.action = "{{ route('exportCSVTable') }}?download_token=" + token;
+	        
+	        showExportLoader();
+	        
+	        if (exportCheckTimer) {
+	            clearInterval(exportCheckTimer);
+	        }
+	        
+	        exportCheckTimer = setInterval(function () {
+	            var cookieValue = getCookie("fileDownloadToken");
+	            if (cookieValue == token) {
+	                clearInterval(exportCheckTimer);
+	                expireCookie("fileDownloadToken");
+	                hideExportLoader();
+	            }
+	        }, 500);
+	        
+	        form.submit();
+	    }
+
+	    $(document).ready(function() {
+	        $('#exportCsvModal').on('hide.bs.modal', function () {
+	            if (exportCheckTimer) {
+	                clearInterval(exportCheckTimer);
+	            }
+	            hideExportLoader();
+	        });
+	    });
+	    </script>
 </body>
 </html>
