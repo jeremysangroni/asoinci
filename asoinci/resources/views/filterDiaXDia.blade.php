@@ -24,6 +24,7 @@
         {{number_format($totalAdm + $totalADMPreview, 0, ',','.')}}
       </h6>
     </div>
+  <div class="clearfix mb-3"></div>
   <div class="table-responsive">
     <table class="table table-hover table-bordered">
       <thead>

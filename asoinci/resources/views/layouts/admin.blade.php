@@ -18,7 +18,7 @@
   <link href="{{asset('sb-admin/vendor/datatables/dataTables.bootstrap4.css')}}" rel="stylesheet">
   <!-- Custom styles for this template-->
   <link href="{{asset('sb-admin/css/sb-admin.css')}}" rel="stylesheet">
-  <link href="{{asset('sb-admin/css/styles.css?v=1.1.5')}}" rel="stylesheet">
+  <link href="{{asset('sb-admin/css/styles.css?v=1.1.6')}}" rel="stylesheet">
   <link href="{{asset('css/select2.css')}}" rel="stylesheet" />
 	<!-- Scripts -->
 	<!-- Bootstrap core JavaScript-->
