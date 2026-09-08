@@ -18,7 +18,7 @@ class MDCsv
     {
         $usuario = Auth::user();
 
-        if (!$usuario || ($usuario->rol !== 'ADMIN' && $usuario->rol !== 'CSV')) {
+        if (!$usuario || (strtoupper(trim($usuario->rol)) !== 'ADMIN' && strtoupper(trim($usuario->rol)) !== 'CSV')) {
             return redirect('home');
         }
 

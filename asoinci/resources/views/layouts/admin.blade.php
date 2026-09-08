@@ -63,13 +63,14 @@
 	            <span class="nav-link-text">Inicio</span>
 	          </a>
 	        </li>
+	        @if(strtoupper(trim(Auth::user()->rol)) != 'CSV')
 	        <li class="nav-item {{ Request::is('daily') ? 'active' : '' }}" data-toggle="tooltip" data-placement="right" title="" data-original-title="Dashboard">
 	          <a class="nav-link" href="{{route('daily')}}">
 	            <i class="fa fa-fw fa-table"></i>
 	            <span class="nav-link-text">Diario x Semana</span>
 	          </a>
 	        </li>
-	        @if(Auth::user()->rol != 'DIARIO')
+	        @if(strtoupper(trim(Auth::user()->rol)) != 'DIARIO')
 		        <li class="nav-item {{ Request::is('dayxday') ? 'active' : '' }}" data-toggle="tooltip" data-placement="right" title="" data-original-title="Dashboard">
 		          <a class="nav-link" href="{{route('dayxday')}}">
 		            <i class="fa fa-fw fa-table"></i>
@@ -77,7 +78,8 @@
 		          </a>
 		        </li>
 	        @endif
-	        @if(Auth::user()->rol == 'ADMIN' || Auth::user()->rol == 'CSV')
+	        @endif
+	        @if(strtoupper(trim(Auth::user()->rol)) == 'ADMIN' || strtoupper(trim(Auth::user()->rol)) == 'CSV')
 	        <li class="nav-item" data-toggle="tooltip" data-placement="right" title="Exportar CSV/Excel">
 	          <a class="nav-link" data-toggle="modal" data-target="#exportCsvModal" style="cursor: pointer;">
 	            <i class="fa fa-fw fa-download"></i>
@@ -180,7 +182,7 @@
 	          </div>
 	        </div>
 	      </div>
-	  	    @if(Auth::user()->rol == 'ADMIN' || Auth::user()->rol == 'CSV')
+	  	    @if(strtoupper(trim(Auth::user()->rol)) == 'ADMIN' || strtoupper(trim(Auth::user()->rol)) == 'CSV')
 	    <!-- Export CSV Modal-->
 	    <div class="modal fade" id="exportCsvModal" tabindex="-1" role="dialog" aria-labelledby="exportCsvModalLabel" aria-hidden="true">
 	      <div class="modal-dialog" role="document">

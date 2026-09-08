@@ -18,19 +18,36 @@
                     <div class="col-lg-8">
                         <h2 class="font-weight-bold mb-3">¡Bienvenido de vuelta, {{ Auth::user()->name }}! 👋</h2>
                         <p class="lead mb-4" style="opacity: 0.9; font-size: 1.1rem; line-height: 1.6;">
-                            Estás en el centro de control de **ASOINCI a.c.** (Asociación de la Industria del Cine). Esta plataforma centraliza la taquilla bruta (**GBO**) y admisiones de todos los cines del país, simplificando la consolidación y auditoría de datos.
+                            @if(strtoupper(trim(Auth::user()->rol)) == 'CSV')
+                                Estás en el centro de control de **ASOINCI a.c.**. Tu cuenta dispone de acceso asignado para la extracción, filtrado y descarga de la base de datos de taquilla en formato CSV o Excel.
+                            @else
+                                Estás en el centro de control de **ASOINCI a.c.** (Asociación de la Industria del Cine). Esta plataforma centraliza la taquilla bruta (**GBO**) y admisiones de todos los cines del país, simplificando la consolidación y auditoría de datos.
+                            @endif
                         </p>
                         <div class="d-flex flex-wrap gap-2">
-                            <a href="{{ route('daily') }}" class="btn btn-light text-success font-weight-bold shadow-sm mr-2 mb-2" style="border-radius: 100px !important;">
-                                <i class="fa fa-dashboard mr-1"></i> Ver Diario x Semana
-                            </a>
-                            <a href="{{ route('dayxday') }}" class="btn btn-outline-light font-weight-bold mb-2" style="border-radius: 100px !important; border: 2px solid rgba(255,255,255,0.6) !important;">
-                                <i class="fa fa-table mr-1"></i> Película Día x Día
-                            </a>
+                            @if(strtoupper(trim(Auth::user()->rol)) == 'CSV')
+                                <button type="button" class="btn btn-light text-success font-weight-bold shadow-sm mr-2 mb-2" style="border-radius: 100px !important;" data-toggle="modal" data-target="#exportCsvModal">
+                                    <i class="fa fa-download mr-1"></i> Abrir Exportador CSV / Excel
+                                </button>
+                            @else
+                                <a href="{{ route('daily') }}" class="btn btn-light text-success font-weight-bold shadow-sm mr-2 mb-2" style="border-radius: 100px !important;">
+                                    <i class="fa fa-dashboard mr-1"></i> Ver Diario x Semana
+                                </a>
+                                @if(strtoupper(trim(Auth::user()->rol)) != 'DIARIO')
+                                    <a href="{{ route('dayxday') }}" class="btn btn-outline-light font-weight-bold mb-2" style="border-radius: 100px !important; border: 2px solid rgba(255,255,255,0.6) !important;">
+                                        <i class="fa fa-table mr-1"></i> Película Día x Día
+                                    </a>
+                                @endif
+                                @if(strtoupper(trim(Auth::user()->rol)) == 'ADMIN')
+                                    <button type="button" class="btn btn-outline-light font-weight-bold mb-2" style="border-radius: 100px !important; border: 2px solid rgba(255,255,255,0.6) !important;" data-toggle="modal" data-target="#exportCsvModal">
+                                        <i class="fa fa-download mr-1"></i> Exportar CSV/Excel
+                                    </button>
+                                @endif
+                            @endif
                         </div>
                     </div>
                     <div class="col-lg-4 text-center d-none d-lg-block">
-                        <i class="fa fa-film" style="font-size: 120px; opacity: 0.15;"></i>
+                        <i class="fa {{ strtoupper(trim(Auth::user()->rol)) == 'CSV' ? 'fa-file-excel-o' : 'fa-film' }}" style="font-size: 120px; opacity: 0.15;"></i>
                     </div>
                 </div>
             </div>
@@ -38,6 +55,7 @@
 
         <!-- Overview & Features Grid -->
         <div class="row">
+            @if(strtoupper(trim(Auth::user()->rol)) != 'CSV')
             <!-- Feature 1: GBO & Analytics -->
             <div class="col-md-4">
                 <div class="card h-100">
@@ -73,21 +91,28 @@
                     </div>
                 </div>
             </div>
+            @endif
 
-            <!-- Feature 3: Data Export -->
-            <div class="col-md-4">
+            <!-- Feature: Data Export -->
+            <div class="{{ strtoupper(trim(Auth::user()->rol)) == 'CSV' ? 'col-md-12' : 'col-md-4' }}">
                 <div class="card h-100">
                     <div class="card-body">
                         <div class="d-flex align-items-center mb-3">
                             <div class="mr-3 text-success" style="font-size: 2rem;">
                                 <i class="fa fa-file-excel-o"></i>
                             </div>
-                            <h5 class="font-weight-bold mb-0">Exportación de Datos</h5>
+                            <h5 class="font-weight-bold mb-0">Exportación de Datos CSV/Excel</h5>
                         </div>
                         <p class="text-muted small">
-                            Genera y descarga hojas de cálculo en formato Excel (.xls) estandarizadas de todos los reportes de rendimiento y distribución.
+                            Genera y descarga hojas de datos de toda la taquilla nacional en formato CSV o Excel (.xlsx) con filtros por fechas, circuitos, ciudades y distribuidores.
                         </p>
-                        <span class="small text-muted"><i class="fa fa-check mr-1 text-success"></i> Soporte nativo Excel</span>
+                        @if(strtoupper(trim(Auth::user()->rol)) == 'CSV' || strtoupper(trim(Auth::user()->rol)) == 'ADMIN')
+                            <button type="button" class="btn btn-sm btn-outline-success font-weight-bold" data-toggle="modal" data-target="#exportCsvModal">
+                                <i class="fa fa-download mr-1"></i> Abrir Exportador &rarr;
+                            </button>
+                        @else
+                            <span class="small text-muted"><i class="fa fa-check mr-1 text-success"></i> Soporte nativo Excel</span>
+                        @endif
                     </div>
                 </div>
             </div>

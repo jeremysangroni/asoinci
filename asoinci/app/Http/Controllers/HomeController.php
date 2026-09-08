@@ -47,6 +47,10 @@ class HomeController extends Controller
 
     public function daily()
     {
+        if (strtoupper(trim(\Auth::user()->rol)) == 'CSV') {
+            return redirect()->route('home');
+        }
+
         $totalAdm=0;
         $totalGBO=0;
         $totalDolar=0;
@@ -102,6 +106,10 @@ class HomeController extends Controller
 
     public function dayxday()
     {
+        if (strtoupper(trim(\Auth::user()->rol)) == 'CSV') {
+            return redirect()->route('home');
+        }
+
         $peliculas=Peliculas::groupBy('name_ing')
         ->get();
         $actualiza=Actualiza::all();
@@ -529,6 +537,9 @@ class HomeController extends Controller
     }
 
     public function exportReport(Request $request){
+        if (strtoupper(trim(\Auth::user()->rol)) == 'CSV') {
+            return redirect()->route('home');
+        }
 
         $totalAdm=0;
         $totalGBO=0;
@@ -627,6 +638,10 @@ class HomeController extends Controller
     }
 
     public function exportDiaXDia(Request $request){
+        if (strtoupper(trim(\Auth::user()->rol)) == 'CSV') {
+            return redirect()->route('home');
+        }
+
         $totalPreAdm=0;
         $totalPreGBO=0;
         $totalAdm=0;

@@ -69,6 +69,8 @@
                             <option value="CONSULTA">CONSULTA</option>
                             <option value="SOLO VISTA">SOLO VISTA</option>
                             <option value="DIARIO">DIARIO</option>
+                            <option value="ACCESO API">ACCESO API</option>
+                            <option value="CSV">CSV</option>
                         </select>
                     </div>
 
