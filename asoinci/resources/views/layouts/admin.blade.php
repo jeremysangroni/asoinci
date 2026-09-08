@@ -92,6 +92,12 @@
 		        </li>
 		    @endif
 		    @if(Auth::user()->rol == 'ADMIN')
+		        <li class="nav-item {{ Request::is('api-keys*') ? 'active' : '' }}" data-toggle="tooltip" data-placement="right" title="Accesos API">
+		          <a class="nav-link" href="{{ route('api_keys.index') }}">
+		            <i class="fa fa-fw fa-key"></i>
+		            <span class="nav-link-text">Accesos API</span>
+		          </a>
+		        </li>
 		        <li class="nav-item {{ Request::is('ciudades') || Request::is('circuitos') || Request::is('distribuidores') || Request::is('tipopantalla') ? 'active' : '' }}" data-toggle="tooltip" data-placement="right" title="" data-original-title="Components">
 		          <a class="nav-link nav-link-collapse {{ Request::is('ciudades') || Request::is('circuitos') || Request::is('distribuidores') || Request::is('tipopantalla') ? '' : 'collapsed' }}" data-toggle="collapse" href="#collapseComponents" data-parent="#exampleAccordion">
 		            <i class="fa fa-fw fa-wrench"></i>

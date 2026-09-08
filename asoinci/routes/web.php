@@ -56,6 +56,13 @@ Route::middleware(['auth','usuarioAdmin'])->group(function () {
 	Route::get('/tipopantalla', 'HomeController@tipopantalla')->name('tipopantalla');
 	Route::post('agregar_tipo_pantalla', ['uses' => 'HomeController@agregarTipoPantalla']);
 	Route::post('eliminar_tipo_pantalla', ['uses' => 'HomeController@eliminarTipoPantalla']);
+
+	// Gestión de API Keys para Empresas
+	Route::get('/api-keys', 'ApiKeyController@index')->name('api_keys.index');
+	Route::post('/api-keys', 'ApiKeyController@store')->name('api_keys.store');
+	Route::post('/api-keys/toggle-status', 'ApiKeyController@toggleStatus')->name('api_keys.toggle_status');
+	Route::post('/api-keys/regenerate', 'ApiKeyController@regenerate')->name('api_keys.regenerate');
+	Route::post('/api-keys/destroy', 'ApiKeyController@destroy')->name('api_keys.destroy');
 });
 
 Route::middleware(['auth','usuarioDiario'])->group(function () {
