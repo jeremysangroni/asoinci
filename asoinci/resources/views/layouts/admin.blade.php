@@ -77,12 +77,14 @@
 		          </a>
 		        </li>
 	        @endif
+	        @if(Auth::user()->rol == 'ADMIN' || Auth::user()->rol == 'CSV')
 	        <li class="nav-item" data-toggle="tooltip" data-placement="right" title="Exportar CSV/Excel">
 	          <a class="nav-link" data-toggle="modal" data-target="#exportCsvModal" style="cursor: pointer;">
 	            <i class="fa fa-fw fa-download"></i>
 	            <span class="nav-link-text">Exportar CSV/Excel</span>
 	          </a>
 	        </li>
+	        @endif
 	        @if(Auth::user()->rol == 'ADMIN' || Auth::user()->rol == 'ASISTENTE')
 		        <li class="nav-item {{ Request::is('users') || Request::is('register') ? 'active' : '' }}" data-toggle="tooltip" data-placement="right" title="" data-original-title="Dashboard">
 		          <a class="nav-link" href="{{route('users')}}">
@@ -178,8 +180,7 @@
 	          </div>
 	        </div>
 	      </div>
-	    </div>
-
+	  	    @if(Auth::user()->rol == 'ADMIN' || Auth::user()->rol == 'CSV')
 	    <!-- Export CSV Modal-->
 	    <div class="modal fade" id="exportCsvModal" tabindex="-1" role="dialog" aria-labelledby="exportCsvModalLabel" aria-hidden="true">
 	      <div class="modal-dialog" role="document">
@@ -189,7 +190,7 @@
 	            <div class="modal-header">
 	              <h5 class="modal-title" id="exportCsvModalLabel">Exportar Datos de Tabla CSV</h5>
 	              <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-	                <span aria-hidden="true">×</span>
+	                <span aria-hidden="true">&times;</span>
 	              </button>
 	            </div>
 	            <div class="modal-body">
@@ -223,6 +224,8 @@
 	          </form>
 	        </div>
 	      </div>
+	    </div>
+	    @endif
 	    </div>
 
 	    <script>

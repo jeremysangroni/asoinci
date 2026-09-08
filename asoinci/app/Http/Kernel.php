@@ -60,6 +60,7 @@ class Kernel extends HttpKernel
         'usuarioAdmin' => \App\Http\Middleware\MDAdmin::class,
         'usuarioAsistente' => \App\Http\Middleware\MDAsistente::class,
         'usuarioDiario' => \App\Http\Middleware\MDDiario::class,
+        'usuarioCsv' => \App\Http\Middleware\MDCsv::class,
         'api.key' => \App\Http\Middleware\AuthenticateApiKey::class,
     ];
 }
