@@ -182,7 +182,9 @@
 	          </div>
 	        </div>
 	      </div>
-	  	    @if(strtoupper(trim(Auth::user()->rol)) == 'ADMIN' || strtoupper(trim(Auth::user()->rol)) == 'CSV')
+	    </div>
+
+	    @if(strtoupper(trim(Auth::user()->rol)) == 'ADMIN' || strtoupper(trim(Auth::user()->rol)) == 'CSV')
 	    <!-- Export CSV Modal-->
 	    <div class="modal fade" id="exportCsvModal" tabindex="-1" role="dialog" aria-labelledby="exportCsvModalLabel" aria-hidden="true">
 	      <div class="modal-dialog" role="document">
@@ -228,7 +230,6 @@
 	      </div>
 	    </div>
 	    @endif
-	    </div>
 
 	    <script>
 	    var exportCheckTimer;
